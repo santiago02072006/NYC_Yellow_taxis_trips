@@ -1,0 +1,19 @@
+ total_zonas | identificadores_unicos | identificadores_nulos
+-------------+------------------------+-----------------------
+         265 |                    265 |                     0
+(1 row)
+
+ total_viajes | identificadores_nulos | identificadores_sin_catalogo
+--------------+-----------------------+------------------------------
+     14908446 |                     0 |                            0
+(1 row)
+
+ total_viajes | identificadores_nulos | identificadores_sin_catalogo
+--------------+-----------------------+------------------------------
+     14908446 |                     0 |                            0
+(1 row)
+
+ viajes_originales | viajes_con_ambas_zonas
+-------------------+------------------------
+          14908446 |               14908446
+(1 row)

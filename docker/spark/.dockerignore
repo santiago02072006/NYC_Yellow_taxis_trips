@@ -1,0 +1,7 @@
+# Dependencias montadas externamente
+jars/
+
+# Archivos temporales
+__pycache__/
+*.py[cod]
+*.log

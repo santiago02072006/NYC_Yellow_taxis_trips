@@ -1,0 +1,78 @@
+
+# ==========================================
+# VARIABLES DE ENTORNO Y SECRETOS
+# ==========================================
+
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# DATASETS
+# ==========================================
+
+# Ignorar archivos originales, conservar README
+data/raw/*
+!data/raw/README.md
+
+# Archivos de datos pesados
+*.parquet
+*.csv.gz
+
+# ==========================================
+# PYTHON
+# ==========================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Distribuciones
+build/
+dist/
+*.egg-info/
+
+# ==========================================
+# SPARK
+# ==========================================
+
+spark-warehouse/
+metastore_db/
+derby.log/
+
+# ==========================================
+# POSTGRESQL
+# ==========================================
+
+*.dump
+*.backup
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# LOGS Y TEMPORALES
+# ==========================================
+
+*.log
+*.tmp
+*.bak
+
+# ==========================================
+# EDITORES
+# ==========================================
+
+.idea/
+.vscode/
+
+# ==========================================
+# SISTEMA OPERATIVO
+# ==========================================
+
+.DS_Store
+Thumbs.db
+desktop.ini

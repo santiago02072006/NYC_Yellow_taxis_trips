@@ -1,0 +1,121 @@
+# Aqui se juntan las piezas que hacen funcionar el proyecto
+services:
+  # Esta parte guarda los datos del proyecto
+  postgres:
+    # Usa una version lista para guardar informacion
+    image: postgres:17.11-bookworm
+    # Si se detiene, intenta volver a arrancar
+    restart: unless-stopped
+
+    # Estos datos sirven para preparar el espacio donde se guarda la informacion
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    # Deja que otras partes del equipo se comuniquen con la base de datos
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+
+    # Conserva la informacion aunque se cierre el programa
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    # Revisa cada tanto que la base de datos este lista
+    healthcheck:
+      # Esta comprobacion pregunta si ya puede recibir visitas
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      # Espera un poco entre cada pregunta
+      interval: 10s
+      # No se queda esperando demasiado
+      timeout: 5s
+      # Le da varias oportunidades para responder
+      retries: 5
+      # Espera un momento antes de empezar a revisar
+      start_period: 10s
+
+
+  # Esta parte prepara el espacio para trabajar con los viajes
+  spark:
+    # Toma las instrucciones de armado de esta carpeta
+    build:
+      context: ./docker/spark
+      dockerfile: Dockerfile
+    # Le pone un nombre facil de reconocer
+    image: nyc-taxi-spark:4.2.1
+    # Si se detiene, intenta volver a arrancar
+    restart: unless-stopped
+
+    # Espera a que la base de datos este lista
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    # Abre esta carpeta como punto de partida
+    working_dir: /app
+
+    # Deja a mano los datos necesarios para trabajar
+    environment:
+      HOME: /home/spark
+      PYTHONPATH: /opt/spark/python/lib/pyspark.zip:/opt/spark/python/lib/py4j-0.10.9.9-src.zip
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      
+
+    # Comparte los archivos del proyecto con este espacio de trabajo
+    volumes:
+      # Aqui quedan disponibles los datos de los viajes
+      - ./data:/app/data
+      # Aqui queda disponible el codigo del proyecto
+      - ./src:/app/src
+      # Agrega archivos de apoyo sin modificarlos
+      - ./docker/spark/jars:/opt/spark/extra-jars:ro
+
+    # Lo deja abierto para poder usarlo cuando haga falta
+    command: ["bash", "-lc", "sleep infinity"]
+
+  
+  # Esta parte permite visualizar e interactuar con los resultados
+  dashboard:
+    # Construye el entorno desde esta carpeta
+    build:
+      context: ./docker/dashboard
+      dockerfile: Dockerfile
+
+    # Identifica la imagen del dashboard
+    image: nyc-taxi-dashboard:1.0
+
+    # Reinicia si se detiene
+    restart: unless-stopped
+
+    # Espera a que PostgreSQL esté disponible
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    # Carpeta de trabajo
+    working_dir: /app
+
+    # Variables para conectarse a PostgreSQL
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_HOST: postgres
+      DB_PORT: 5432
+
+    # Comparte el código del proyecto
+    volumes:
+      - ./src:/app/src
+
+    # Puerto de acceso desde el navegador
+    ports:
+      - "8501:8501"
+
+
+
+
+# Este espacio mantiene a salvo la informacion guardada
+volumes:
+  postgres_data:

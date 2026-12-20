@@ -1,0 +1,822 @@
+﻿===== 01 - EXPLORACION =====
+docker : WARNING: Using incubator modules: jdk.incubator.vector
+En línea: 4 Carácter: 1
++ docker compose exec -T spark python3 -u /app/src/spark/01_exploracion ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: Using ...ncubator.vector:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/11 22:13:43 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/11 22:13:49 WARN FileStreamSink: Assume no metadata directory. Error while looking for metadata directory in the path: /app/data/raw/yellow_tripdata_2026-*.parquet.
+java.io.FileNotFoundException: File /app/data/raw/yellow_tripdata_2026-*.parquet does not exist
+	at org.apache.hadoop.fs.RawLocalFileSystem.deprecatedGetFileStatus(RawLocalFileSystem.java:980)
+	at org.apache.hadoop.fs.RawLocalFileSystem.getFileLinkStatusInternal(RawLocalFileSystem.java:1301)
+	at org.apache.hadoop.fs.RawLocalFileSystem.getFileStatus(RawLocalFileSystem.java:970)
+	at org.apache.hadoop.fs.FilterFileSystem.getFileStatus(FilterFileSystem.java:462)
+	at org.apache.spark.sql.execution.streaming.sinks.FileStreamSink$.hasMetadata(FileStreamSink.scala:58)
+	at org.apache.spark.sql.execution.datasources.DataSource.resolveRelation(DataSource.scala:394)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource.org$apache$spark$sql$catalyst$analysis$ResolveDataSource$$loadV1BatchSource(ResolveDataSource.scala:210)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource$$anonfun$apply$1.$anonfun$applyOrElse$2(ResolveDataSource.scala:62)
+	at scala.Option.getOrElse(Option.scala:201)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource$$anonfun$apply$1.applyOrElse(ResolveDataSource.scala:62)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource$$anonfun$apply$1.applyOrElse(ResolveDataSource.scala:46)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsUpWithPruning$3(AnalysisHelper.scala:139)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsUpWithPruning$1(AnalysisHelper.scala:139)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.allowInvokingTransformsInAnalyzer(AnalysisHelper.scala:416)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsUpWithPruning(AnalysisHelper.scala:135)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsUpWithPruning$(AnalysisHelper.scala:131)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsUpWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsUp(AnalysisHelper.scala:112)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsUp$(AnalysisHelper.scala:111)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsUp(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource.apply(ResolveDataSource.scala:46)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource.apply(ResolveDataSource.scala:44)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:248)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:245)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:237)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:237)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.super$execute(Analyzer.scala:468)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeSameContext$1(Analyzer.scala:468)
+	at org.apache.spark.sql.internal.SQLConf$.withExistingConf(SQLConf.scala:171)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.runWithSessionConf(Analyzer.scala:430)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.org$apache$spark$sql$catalyst$analysis$Analyzer$$executeSameContext(Analyzer.scala:468)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$execute$1(Analyzer.scala:463)
+	at org.apache.spark.sql.catalyst.analysis.AnalysisContext$.withNewAnalysisContext(Analyzer.scala:276)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:463)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:336)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:273)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:82)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:117)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:75)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.runAnalysis$1(Analyzer.scala:398)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$2(Analyzer.scala:403)
+	at org.apache.spark.sql.internal.SQLConf$.withExistingConf(SQLConf.scala:171)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.runWithSessionConf(Analyzer.scala:430)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:403)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:403)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:216)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$3(QueryExecution.scala:426)
+	at org.apache.spark.sql.execution.QueryExecution.withQueryExecutionId(QueryExecution.scala:445)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:426)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:903)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:425)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:810)
+	at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:424)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:216)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1407)
+	at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.get(LazyTry.scala:61)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$analyzed$1(QueryExecution.scala:228)
+	at org.apache.spark.sql.execution.QueryExecution.withAbortTransactionOnFailure(QueryExecution.scala:648)
+	at org.apache.spark.sql.execution.QueryExecution.analyzed(QueryExecution.scala:228)
+	at org.apache.spark.sql.execution.QueryExecution.assertAnalyzed(QueryExecution.scala:167)
+	at org.apache.spark.sql.classic.Dataset$.$anonfun$ofRows$1(Dataset.scala:114)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:810)
+	at org.apache.spark.sql.classic.Dataset$.ofRows(Dataset.scala:112)
+	at org.apache.spark.sql.classic.DataFrameReader.load(DataFrameReader.scala:109)
+	at org.apache.spark.sql.classic.DataFrameReader.load(DataFrameReader.scala:58)
+	at org.apache.spark.sql.DataFrameReader.parquet(DataFrameReader.scala:457)
+	at org.apache.spark.sql.classic.DataFrameReader.parquet(DataFrameReader.scala:306)
+	at org.apache.spark.sql.classic.DataFrameReader.parquet(DataFrameReader.scala:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+[Stage 0:>                                                          (0 + 1) / 1]
+
+
+=== ESTRUCTURA DEL DATASET ===
+root
+ |-- VendorID: integer (nullable = true)
+ |-- tpep_pickup_datetime: timestamp_ntz (nullable = true)
+ |-- tpep_dropoff_datetime: timestamp_ntz (nullable = true)
+ |-- passenger_count: long (nullable = true)
+ |-- trip_distance: double (nullable = true)
+ |-- RatecodeID: long (nullable = true)
+ |-- store_and_fwd_flag: string (nullable = true)
+ |-- PULocationID: integer (nullable = true)
+ |-- DOLocationID: integer (nullable = true)
+ |-- payment_type: long (nullable = true)
+ |-- fare_amount: double (nullable = true)
+ |-- extra: double (nullable = true)
+ |-- mta_tax: double (nullable = true)
+ |-- tip_amount: double (nullable = true)
+ |-- tolls_amount: double (nullable = true)
+ |-- improvement_surcharge: double (nullable = true)
+ |-- total_amount: double (nullable = true)
+ |-- congestion_surcharge: double (nullable = true)
+ |-- Airport_fee: double (nullable = true)
+ |-- cbd_congestion_fee: double (nullable = true)
+ |-- mes: string (nullable = false)
+
+
+Cantidad de columnas: 21
+
+=== REGISTROS POR MES ===
+                                                                                
+
+[Stage 1:>                                                          (0 + 2) / 3]
+
+[Stage 1:===================>                                       (1 + 2) / 3]
+
+2026-01: 3,724,889 registros
+2026-02: 3,399,866 registros
+2026-03: 3,952,451 registros
+2026-04: 3,831,240 registros
+
+TOTAL: 14,908,446 registros
+                                                                                
+===== 03 - CARACTERIZACION =====
+docker : WARNING: Using incubator modules: jdk.incubator.vector
+En línea: 4 Carácter: 1
++ docker compose exec -T spark python3 -u /app/src/spark/03_caracteriza ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: Using ...ncubator.vector:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/11 22:19:51 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+
+[Stage 0:>                                                          (0 + 1) / 1]
+
+                                                                                
+26/11/11 22:19:59 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+
+=== VARIABLES OPERATIVAS ===
+
+[Stage 1:>                                                          (0 + 2) / 4]
+
+[Stage 1:==============>                                            (1 + 2) / 4]
+
+[Stage 1:=============================>                             (2 + 2) / 4]
+
+[Stage 1:============================================>              (3 + 1) / 4]
+
+[Stage 2:>                                                          (0 + 2) / 4]
+
+[Stage 2:=============================>                             (2 + 2) / 4]
+
+[Stage 2:============================================>              (3 + 1) / 4]
+
+                                                                                
+
+[Stage 5:>                                                          (0 + 2) / 4]
+
+[Stage 5:=============================>                             (2 + 2) / 4]
+
+[Stage 5:============================================>              (3 + 1) / 4]
+
+
+Variable: passenger_count
+cantidad: 11051537
+promedio: 1.2408620628967717
+desviacion: 0.647066133635747
+minimo: 0
+maximo: 9
+Percentiles:
+  P25: 1.0
+  P50: 1.0
+  P75: 1.0
+  P90: 2.0
+  P95: 2.0
+  P99: 4.0
+  P99.9: 9.0
+
+Variable: trip_distance
+cantidad: 14908446
+promedio: 5.953934648856171
+desviacion: 590.4774333541147
+minimo: 0.0
+maximo: 328522.2
+Percentiles:
+  P25: 1.01
+  P50: 1.82
+  P75: 3.73
+  P90: 8.57
+  P95: 12.44
+  P99: 19.55
+  P99.9: 328522.2
+
+=== DURACI├ôN DE VIAJES V├üLIDOS ===
+                                                                                
+
+[Stage 8:>                                                          (0 + 2) / 4]
+
+[Stage 8:=============================>                             (2 + 2) / 4]
+
+                                                                                
+
+[Stage 11:>                                                         (0 + 2) / 4]
+
+[Stage 11:==============>                                           (1 + 2) / 4]
+
+[Stage 11:=============================>                            (2 + 2) / 4]
+
+[Stage 11:===========================================>              (3 + 1) / 4]
+
+
+Variable: duracion_minutos
+cantidad: 14724134
+promedio: 17.796816752235294
+desviacion: 25.08696206102846
+minimo: 0.016666666666666666
+maximo: 9983.933333333332
+Percentiles:
+  P25: 8.383333333333333
+  P50: 13.8
+  P75: 21.9
+  P90: 33.31666666666667
+  P95: 44.31666666666667
+  P99: 73.31666666666666
+  P99.9: 9983.933333333332
+
+=== VARIABLES ECON├ôMICAS ===
+                                                                                
+
+[Stage 14:>                                                         (0 + 2) / 4]
+
+[Stage 14:==============>                                           (1 + 2) / 4]
+
+[Stage 14:=============================>                            (2 + 2) / 4]
+
+[Stage 14:===========================================>              (3 + 1) / 4]
+
+                                                                                
+
+[Stage 17:>                                                         (0 + 2) / 4]
+
+[Stage 17:==============>                                           (1 + 2) / 4]
+
+[Stage 17:=============================>                            (2 + 2) / 4]
+
+[Stage 17:===========================================>              (3 + 1) / 4]
+
+
+Variable: fare_amount
+cantidad: 14908446
+promedio: 21.206962847101938
+desviacion: 18.625526615221332
+minimo: -2555.2
+maximo: 2555.2
+Percentiles:
+  P25: 10.0
+  P50: 15.6
+  P75: 26.8
+  P90: 42.9
+  P95: 58.5
+  P99: 79.21
+  P99.9: 2555.2
+
+Variable: extra
+cantidad: 14908446
+promedio: 1.083186177150858
+desviacion: 1.7334147387066532
+minimo: -7.5
+maximo: 20.71
+Percentiles:
+  P25: 0.0
+  P50: 0.0
+  P75: 2.5
+  P90: 3.25
+  P95: 5.0
+  P99: 6.75
+  P99.9: 20.71
+
+Variable: mta_tax
+cantidad: 14908446
+promedio: 0.4872147908641853
+desviacion: 0.09769053577212965
+minimo: -0.5
+maximo: 10.5
+Percentiles:
+  P25: 0.5
+  P50: 0.5
+  P75: 0.5
+  P90: 0.5
+  P95: 0.5
+  P99: 0.5
+  P99.9: 10.5
+
+Variable: tip_amount
+cantidad: 14908446
+promedio: 2.780539747736829
+desviacion: 3.9105531201903063
+minimo: -222.0
+maximo: 766.0
+Percentiles:
+  P25: 0.0
+  P50: 2.0
+  P75: 3.93
+  P90: 6.3
+  P95: 10.0
+  P99: 17.44
+  P99.9: 766.0
+
+Variable: tolls_amount
+cantidad: 14908446
+promedio: 0.5124209015465965
+desviacion: 2.1767056550018267
+minimo: -111.79
+maximo: 1400.0
+Percentiles:
+  P25: 0.0
+  P50: 0.0
+  P75: 0.0
+  P90: 0.0
+  P95: 7.46
+  P99: 7.46
+  P99.9: 1400.0
+
+Variable: improvement_surcharge
+cantidad: 14908446
+promedio: 0.9513120280947147
+desviacion: 0.24428372214334645
+minimo: -1.0
+maximo: 1.0
+Percentiles:
+  P25: 1.0
+  P50: 1.0
+  P75: 1.0
+  P90: 1.0
+  P95: 1.0
+  P99: 1.0
+  P99.9: 1.0
+
+Variable: total_amount
+cantidad: 14908446
+promedio: 29.84649337228527
+desviacion: 22.308165389038642
+minimo: -2560.2
+maximo: 2560.2
+Percentiles:
+  P25: 17.28
+  P50: 23.58
+  P75: 34.62
+  P90: 54.46
+  P95: 75.95
+  P99: 105.6
+  P99.9: 2560.2
+
+Variable: congestion_surcharge
+cantidad: 11051537
+promedio: 2.1788138609136447
+desviacion: 0.8893964730862359
+minimo: -2.5
+maximo: 2.5
+Percentiles:
+  P25: 2.5
+  P50: 2.5
+  P75: 2.5
+  P90: 2.5
+  P95: 2.5
+  P99: 2.5
+  P99.9: 2.5
+
+Variable: Airport_fee
+cantidad: 11051537
+promedio: 0.1535593193960261
+desviacion: 0.5490894577585878
+minimo: -2.0
+maximo: 27.0
+Percentiles:
+  P25: 0.0
+  P50: 0.0
+  P75: 0.0
+  P90: 0.0
+  P95: 1.75
+  P99: 2.0
+  P99.9: 27.0
+
+Variable: cbd_congestion_fee
+cantidad: 14908446
+promedio: 0.52637201422603
+desviacion: 0.35032188683919896
+minimo: -0.75
+maximo: 0.75
+Percentiles:
+  P25: 0.0
+  P50: 0.75
+  P75: 0.75
+  P90: 0.75
+  P95: 0.75
+  P99: 0.75
+  P99.9: 0.75
+
+=== INVESTIGACI├ôN DE VALORES EXTREMOS ===
+
+--- MAYORES VALORES: trip_distance ---
+                                                                                
+
+[Stage 20:>                                                         (0 + 2) / 4]
+
+[Stage 20:=============================>                            (2 + 2) / 4]
+
+[Stage 20:===========================================>              (3 + 1) / 4]
+
++--------+--------------------+---------------------+-------------+----------------+-----------+----------+------------+------------+------------+------------+------------+
+|VendorID|tpep_pickup_datetime|tpep_dropoff_datetime|trip_distance|duracion_minutos|fare_amount|tip_amount|tolls_amount|total_amount|payment_type|PULocationID|DOLocationID|
++--------+--------------------+---------------------+-------------+----------------+-----------+----------+------------+------------+------------+------------+------------+
+|2       |2026-02-20 11:40:00 |2026-02-20 12:02:00  |328522.2     |22.0            |31.11      |0.0       |0.0         |35.86       |0           |125         |50          |
+|2       |2026-02-27 17:12:00 |2026-02-27 17:58:00  |298292.14    |46.0            |74.1       |0.0       |0.0         |75.6        |0           |197         |26          |
+|2       |2026-03-09 14:28:00 |2026-03-09 14:45:00  |288381.68    |17.0            |21.39      |5.23      |0.0         |31.37       |0           |113         |170         |
+|2       |2026-04-30 23:16:00 |2026-04-30 23:56:00  |281576.08    |40.0            |35.9       |0.0       |0.0         |39.95       |0           |151         |261         |
+|2       |2026-01-28 01:08:00 |2026-01-28 01:16:00  |269097.48    |8.0             |12.19      |0.0       |0.0         |16.94       |0           |79          |144         |
+|2       |2026-04-05 14:15:00 |2026-04-05 14:26:00  |241102.51    |11.0            |17.25      |0.0       |0.0         |22.0        |0           |158         |164         |
+|2       |2026-02-20 08:00:00 |2026-02-20 08:03:00  |240830.74    |3.0             |15.07      |4.0       |0.0         |20.57       |0           |151         |166         |
+|2       |2026-02-03 08:05:00 |2026-02-03 08:44:00  |237905.7     |39.0            |44.19      |0.0       |0.0         |48.94       |0           |166         |113         |
+|2       |2026-01-30 13:00:00 |2026-01-30 13:38:00  |237567.19    |38.0            |72.99      |0.0       |7.46        |81.95       |0           |42          |130         |
+|2       |2026-01-21 16:31:00 |2026-01-21 16:40:00  |236216.69    |9.0             |13.58      |3.0       |0.0         |21.33       |0           |234         |107         |
++--------+--------------------+---------------------+-------------+----------------+-----------+----------+------------+------------+------------+------------+------------+
+only showing top 10 rows
+
+--- MAYORES VALORES: duracion_minutos ---
+                                                                                
+
+[Stage 21:>                                                         (0 + 2) / 4]
+
+[Stage 21:=============================>                            (2 + 2) / 4]
+
++--------+--------------------+---------------------+-------------+-----------------+-----------+----------+------------+------------+------------+------------+------------+
+|VendorID|tpep_pickup_datetime|tpep_dropoff_datetime|trip_distance|duracion_minutos |fare_amount|tip_amount|tolls_amount|total_amount|payment_type|PULocationID|DOLocationID|
++--------+--------------------+---------------------+-------------+-----------------+-----------+----------+------------+------------+------------+------------+------------+
+|2       |2026-04-06 12:27:04 |2026-04-13 10:51:00  |0.0          |9983.933333333332|3.7        |0.0       |0.0         |5.2         |2           |207         |264         |
+|2       |2026-02-20 11:07:01 |2026-02-26 21:32:10  |0.0          |9265.15          |4.4        |0.0       |0.0         |5.9         |2           |207         |197         |
+|2       |2026-03-18 09:09:52 |2026-03-23 16:10:28  |0.0          |7620.6           |3.0        |0.0       |0.0         |4.5         |2           |207         |207         |
+|2       |2026-01-19 00:35:57 |2026-01-24 05:43:51  |0.0          |7507.9           |70.0       |0.0       |0.0         |71.5        |2           |132         |132         |
+|2       |2026-03-05 11:27:09 |2026-03-10 16:09:13  |0.07         |7482.066666666667|21.2       |0.0       |0.0         |22.7        |2           |207         |264         |
+|2       |2026-03-26 13:09:41 |2026-03-31 17:05:21  |2.47         |7435.666666666667|45.7       |0.0       |0.0         |47.2        |2           |207         |146         |
+|2       |2026-03-23 01:44:03 |2026-03-27 18:10:59  |18.5         |6746.933333333333|70.2       |0.0       |0.0         |74.7        |2           |132         |49          |
+|1       |2026-03-20 20:45:18 |2026-03-25 08:42:38  |3.8          |6477.333333333333|13.25      |2.0       |0.0         |23.0        |0           |50          |74          |
+|1       |2026-02-22 01:05:14 |2026-02-26 10:41:06  |2.6          |6335.866666666667|23.21      |0.0       |0.0         |24.71       |0           |255         |87          |
+|2       |2026-01-08 12:06:24 |2026-01-12 15:20:38  |0.0          |5954.233333333334|3.7        |0.0       |0.0         |5.2         |2           |207         |132         |
++--------+--------------------+---------------------+-------------+-----------------+-----------+----------+------------+------------+------------+------------+------------+
+only showing top 10 rows
+
+--- MAYORES VALORES: fare_amount ---
+                                                                                
+
+[Stage 22:>                                                         (0 + 2) / 4]
+
+[Stage 22:=============================>                            (2 + 2) / 4]
+
++--------+--------------------+---------------------+-------------+------------------+-----------+----------+------------+------------+------------+------------+------------+
+|VendorID|tpep_pickup_datetime|tpep_dropoff_datetime|trip_distance|duracion_minutos  |fare_amount|tip_amount|tolls_amount|total_amount|payment_type|PULocationID|DOLocationID|
++--------+--------------------+---------------------+-------------+------------------+-----------+----------+------------+------------+------------+------------+------------+
+|2       |2026-01-25 00:43:10 |2026-01-27 11:28:52  |48.65        |3525.7            |2555.2     |0.0       |0.0         |2560.2      |3           |79          |193         |
+|1       |2026-01-15 13:56:22 |2026-01-15 13:56:22  |0.0          |0.0               |2500.0     |0.0       |0.0         |2500.0      |1           |264         |264         |
+|2       |2026-02-22 19:31:11 |2026-02-24 19:19:42  |41.62        |2868.516666666667 |2084.1     |0.0       |0.0         |2088.85     |2           |48          |193         |
+|2       |2026-03-05 17:15:25 |2026-03-07 05:50:52  |205.86       |2195.45           |1843.3     |0.0       |0.0         |1850.55     |2           |13          |149         |
+|2       |2026-02-22 05:47:33 |2026-02-22 09:34:09  |221.27       |226.6             |1562.6     |0.0       |14.79       |1580.14     |2           |186         |265         |
+|2       |2026-04-03 09:13:36 |2026-04-03 13:03:51  |216.84       |230.25            |1442.2     |0.0       |7.46        |1452.66     |2           |132         |265         |
+|2       |2026-02-01 03:47:35 |2026-02-02 09:26:23  |17.67        |1778.8            |1284.7     |0.0       |0.0         |1290.45     |4           |114         |130         |
+|2       |2026-04-01 19:01:46 |2026-04-01 22:21:36  |195.2        |199.83333333333334|1274.9     |0.0       |0.0         |1278.4      |4           |10          |265         |
+|2       |2026-03-22 11:33:51 |2026-03-22 15:04:03  |167.82       |210.2             |1148.2     |0.0       |7.46        |1157.41     |2           |163         |265         |
+|2       |2026-04-01 02:38:02 |2026-04-01 05:33:12  |171.1        |175.16666666666666|1110.4     |0.0       |7.46        |1122.36     |2           |132         |265         |
++--------+--------------------+---------------------+-------------+------------------+-----------+----------+------------+------------+------------+------------+------------+
+only showing top 10 rows
+
+--- MAYORES VALORES: tip_amount ---
+                                                                                
+
+[Stage 23:>                                                         (0 + 2) / 4]
+
+[Stage 23:==============>                                           (1 + 2) / 4]
+
+[Stage 23:=============================>                            (2 + 2) / 4]
+
+[Stage 23:===========================================>              (3 + 1) / 4]
+
++--------+--------------------+---------------------+-------------+-------------------+-----------+----------+------------+------------+------------+------------+------------+
+|VendorID|tpep_pickup_datetime|tpep_dropoff_datetime|trip_distance|duracion_minutos   |fare_amount|tip_amount|tolls_amount|total_amount|payment_type|PULocationID|DOLocationID|
++--------+--------------------+---------------------+-------------+-------------------+-----------+----------+------------+------------+------------+------------+------------+
+|1       |2026-01-31 14:22:29 |2026-01-31 15:01:33  |1.5          |39.06666666666667  |31.7       |766.0     |0.0         |799.2       |1           |78          |248         |
+|1       |2026-01-12 01:20:23 |2026-01-12 01:46:22  |3.3          |25.983333333333334 |22.6       |700.0     |0.0         |725.1       |1           |182         |182         |
+|1       |2026-01-12 16:34:06 |2026-01-12 16:39:11  |0.7          |5.083333333333333  |5.8        |630.45    |0.0         |642.75      |1           |142         |142         |
+|1       |2026-02-21 02:55:58 |2026-02-21 03:01:20  |1.2          |5.366666666666666  |8.6        |500.0     |0.0         |514.35      |1           |68          |68          |
+|2       |2026-01-11 22:43:24 |2026-01-11 22:43:27  |0.0          |0.05               |3.0        |489.99    |0.0         |495.49      |1           |61          |264         |
+|2       |2026-01-31 19:12:00 |2026-01-31 19:12:08  |0.0          |0.13333333333333333|3.0        |489.0     |0.0         |493.5       |1           |177         |264         |
+|2       |2026-01-25 17:48:01 |2026-01-25 17:48:15  |0.0          |0.23333333333333334|3.0        |489.0     |0.0         |493.5       |1           |61          |61          |
+|2       |2026-01-19 18:16:21 |2026-01-19 18:27:19  |1.76         |10.966666666666667 |12.1       |472.98    |0.0         |489.83      |1           |162         |237         |
+|2       |2026-02-07 05:13:15 |2026-02-07 05:13:17  |0.0          |0.03333333333333333|3.0        |453.0     |0.0         |458.5       |1           |264         |264         |
+|2       |2026-04-05 22:04:26 |2026-04-05 22:04:36  |0.0          |0.16666666666666666|3.0        |449.5     |0.0         |455.0       |1           |61          |61          |
++--------+--------------------+---------------------+-------------+-------------------+-----------+----------+------------+------------+------------+------------+------------+
+only showing top 10 rows
+
+--- MAYORES VALORES: tolls_amount ---
+                                                                                
+
+[Stage 24:>                                                         (0 + 2) / 4]
+
+[Stage 24:==============>                                           (1 + 2) / 4]
+
+[Stage 24:=============================>                            (2 + 2) / 4]
+
++--------+--------------------+---------------------+-------------+------------------+-----------+----------+------------+------------+------------+------------+------------+
+|VendorID|tpep_pickup_datetime|tpep_dropoff_datetime|trip_distance|duracion_minutos  |fare_amount|tip_amount|tolls_amount|total_amount|payment_type|PULocationID|DOLocationID|
++--------+--------------------+---------------------+-------------+------------------+-----------+----------+------------+------------+------------+------------+------------+
+|7       |2026-03-27 15:42:02 |2026-03-27 15:42:02  |5.61         |0.0               |36.6       |0.0       |1400.0      |1441.35     |3           |162         |265         |
+|7       |2026-04-23 20:44:51 |2026-04-23 20:44:51  |17.67        |0.0               |76.5       |0.0       |516.79      |621.54      |2           |162         |1           |
+|1       |2026-04-29 18:17:19 |2026-04-29 18:30:52  |1.0          |13.55             |12.1       |43.4      |270.0       |332.75      |0           |233         |229         |
+|1       |2026-03-25 13:14:30 |2026-03-25 13:16:12  |0.0          |1.7               |23.7       |34.6      |146.47      |207.77      |1           |132         |132         |
+|2       |2026-01-07 00:21:45 |2026-01-07 01:35:13  |37.02        |73.46666666666667 |159.5      |56.89     |122.22      |343.11      |1           |132         |265         |
+|2       |2026-03-08 15:10:58 |2026-03-08 16:08:52  |30.08        |57.9              |192.0      |0.0       |111.79      |305.54      |4           |230         |1           |
+|2       |2026-02-09 09:19:35 |2026-02-09 10:07:25  |34.95        |47.833333333333336|164.7      |0.0       |111.79      |279.74      |4           |132         |265         |
+|2       |2026-01-19 16:54:37 |2026-01-19 18:03:50  |17.1         |69.21666666666667 |80.0       |0.0       |107.44      |194.69      |1           |132         |50          |
+|2       |2026-02-01 15:11:18 |2026-02-01 16:37:25  |24.48        |86.11666666666666 |70.0       |0.0       |106.43      |182.93      |2           |132         |68          |
+|2       |2026-03-30 06:17:59 |2026-03-30 07:20:24  |38.45        |62.416666666666664|190.6      |0.0       |106.34      |299.94      |2           |132         |265         |
++--------+--------------------+---------------------+-------------+------------------+-----------+----------+------------+------------+------------+------------+------------+
+only showing top 10 rows
+
+--- MAYORES VALORES: total_amount ---
+                                                                                
+
+[Stage 25:>                                                         (0 + 2) / 4]
+
+[Stage 25:==============>                                           (1 + 2) / 4]
+
+[Stage 25:=============================>                            (2 + 2) / 4]
+
++--------+--------------------+---------------------+-------------+------------------+-----------+----------+------------+------------+------------+------------+------------+
+|VendorID|tpep_pickup_datetime|tpep_dropoff_datetime|trip_distance|duracion_minutos  |fare_amount|tip_amount|tolls_amount|total_amount|payment_type|PULocationID|DOLocationID|
++--------+--------------------+---------------------+-------------+------------------+-----------+----------+------------+------------+------------+------------+------------+
+|2       |2026-01-25 00:43:10 |2026-01-27 11:28:52  |48.65        |3525.7            |2555.2     |0.0       |0.0         |2560.2      |3           |79          |193         |
+|1       |2026-01-15 13:56:22 |2026-01-15 13:56:22  |0.0          |0.0               |2500.0     |0.0       |0.0         |2500.0      |1           |264         |264         |
+|2       |2026-02-22 19:31:11 |2026-02-24 19:19:42  |41.62        |2868.516666666667 |2084.1     |0.0       |0.0         |2088.85     |2           |48          |193         |
+|2       |2026-03-05 17:15:25 |2026-03-07 05:50:52  |205.86       |2195.45           |1843.3     |0.0       |0.0         |1850.55     |2           |13          |149         |
+|2       |2026-02-22 05:47:33 |2026-02-22 09:34:09  |221.27       |226.6             |1562.6     |0.0       |14.79       |1580.14     |2           |186         |265         |
+|2       |2026-04-03 09:13:36 |2026-04-03 13:03:51  |216.84       |230.25            |1442.2     |0.0       |7.46        |1452.66     |2           |132         |265         |
+|7       |2026-03-27 15:42:02 |2026-03-27 15:42:02  |5.61         |0.0               |36.6       |0.0       |1400.0      |1441.35     |3           |162         |265         |
+|2       |2026-02-01 03:47:35 |2026-02-02 09:26:23  |17.67        |1778.8            |1284.7     |0.0       |0.0         |1290.45     |4           |114         |130         |
+|2       |2026-04-01 19:01:46 |2026-04-01 22:21:36  |195.2        |199.83333333333334|1274.9     |0.0       |0.0         |1278.4      |4           |10          |265         |
+|2       |2026-03-22 11:33:51 |2026-03-22 15:04:03  |167.82       |210.2             |1148.2     |0.0       |7.46        |1157.41     |2           |163         |265         |
++--------+--------------------+---------------------+-------------+------------------+-----------+----------+------------+------------+------------+------------+------------+
+only showing top 10 rows
+
+=== CUANTIFICACI├ôN DE VALORES EXTREMOS ===
+                                                                                
+
+[Stage 26:>                                                         (0 + 2) / 4]
+
+[Stage 26:=============================>                            (2 + 2) / 4]
+
+[Stage 26:===========================================>              (3 + 1) / 4]
+
++--------------------------+-----------------------+----------------+-----------------+------------------+---------------------------+
+|distancia_mayor_100_millas|duracion_mayor_24_horas|tarifa_mayor_500|propina_mayor_100|peajes_mayores_100|registros_con_algun_extremo|
++--------------------------+-----------------------+----------------+-----------------+------------------+---------------------------+
+|631                       |121                    |228             |92               |15                |1013                       |
++--------------------------+-----------------------+----------------+-----------------+------------------+---------------------------+
+
+
+=== DISTRIBUCI├ôN MENSUAL DE VALORES EXTREMOS ===
+                                                                                
+
+[Stage 29:>                                                         (0 + 2) / 4]
+
+[Stage 29:==============>                                           (1 + 2) / 4]
+
+[Stage 29:=============================>                            (2 + 2) / 4]
+
++-------+--------------------------+-----------------------+----------------+-----------------+------------------+---------------------------+
+|mes    |distancia_mayor_100_millas|duracion_mayor_24_horas|tarifa_mayor_500|propina_mayor_100|peajes_mayores_100|registros_con_algun_extremo|
++-------+--------------------------+-----------------------+----------------+-----------------+------------------+---------------------------+
+|2026-01|162                       |35                     |59              |30               |5                 |272                        |
+|2026-02|172                       |37                     |52              |21               |2                 |264                        |
+|2026-03|161                       |28                     |51              |20               |6                 |248                        |
+|2026-04|136                       |21                     |66              |21               |2                 |229                        |
++-------+--------------------------+-----------------------+----------------+-----------------+------------------+---------------------------+
+
+
+=== COINCIDENCIA ENTRE VALORES EXTREMOS ===
+                                                                                
+
+[Stage 32:>                                                         (0 + 2) / 4]
+
+[Stage 32:=============================>                            (2 + 2) / 4]
+
+[Stage 32:===========================================>              (3 + 1) / 4]
+
++---------------------------+-----+
+|cantidad_criterios_extremos|count|
++---------------------------+-----+
+|                          1|  940|
+|                          2|   72|
+|                          3|    1|
++---------------------------+-----+
+
+
+=== COMPARACI├ôN ANTES Y DESPU├ëS DE EXCLUIR EXTREMOS ===
+                                                                                
+
+[Stage 35:>                                                         (0 + 2) / 4]
+
+[Stage 35:=============================>                            (2 + 2) / 4]
+
+[Stage 35:===========================================>              (3 + 1) / 4]
+
+                                                                                
+
+[Stage 38:>                                                         (0 + 2) / 4]
+
+[Stage 38:==============>                                           (1 + 2) / 4]
+
+[Stage 38:=============================>                            (2 + 2) / 4]
+
+[Stage 38:===========================================>              (3 + 1) / 4]
+
+[Stage 39:>                                                         (0 + 2) / 4]
+
+[Stage 39:=============================>                            (2 + 2) / 4]
+
+                                                                                
+
+[Stage 42:>                                                         (0 + 2) / 4]
+
+[Stage 42:==============>                                           (1 + 2) / 4]
+
+[Stage 42:=============================>                            (2 + 2) / 4]
+
+[Stage 42:===========================================>              (3 + 1) / 4]
+
+                                                                                
+
+[Stage 45:>                                                         (0 + 2) / 4]
+
+[Stage 45:==============>                                           (1 + 2) / 4]
+
+[Stage 45:=============================>                            (2 + 2) / 4]
+
+[Stage 45:===========================================>              (3 + 1) / 4]
+
+Registros originales: 14,908,446
+Registros filtrados: 14,907,433
+Registros excluidos: 1,013
+
+--- trip_distance ---
+ORIGINAL: N=14,908,446 | Media=5.9539 | Mediana=1.8200 | Desviaci├│n=590.4774
+FILTRADO: N=14,907,433 | Media=3.3764 | Mediana=1.8200 | Desviaci├│n=4.2540
+Variaci├│n porcentual:
+  media: -43.2915%
+  mediana: +0.0000%
+  desviacion: -99.2796%
+
+--- duracion_minutos ---
+ORIGINAL: N=14,908,446 | Media=17.5768 | Mediana=13.6500 | Desviaci├│n=25.0089
+FILTRADO: N=14,907,433 | Media=17.5507 | Mediana=13.6500 | Desviaci├│n=23.1511
+Variaci├│n porcentual:
+  media: -0.1486%
+  mediana: +0.0000%
+  desviacion: -7.4287%
+
+--- fare_amount ---
+ORIGINAL: N=14,908,446 | Media=21.2070 | Mediana=15.6000 | Desviaci├│n=18.6255
+FILTRADO: N=14,907,433 | Media=21.1941 | Mediana=15.6000 | Desviaci├│n=18.3231
+Variaci├│n porcentual:
+  media: -0.0608%
+  mediana: +0.0000%
+  desviacion: -1.6237%
+
+--- tip_amount ---
+ORIGINAL: N=14,908,446 | Media=2.7805 | Mediana=2.0000 | Desviaci├│n=3.9106
+FILTRADO: N=14,907,433 | Media=2.7793 | Mediana=2.0000 | Desviaci├│n=3.8578
+Variaci├│n porcentual:
+  media: -0.0435%
+  mediana: +0.0000%
+  desviacion: -1.3496%
+
+--- tolls_amount ---
+ORIGINAL: N=14,908,446 | Media=0.5124 | Mediana=0.0000 | Desviaci├│n=2.1767
+FILTRADO: N=14,907,433 | Media=0.5120 | Mediana=0.0000 | Desviaci├│n=2.1370
+Variaci├│n porcentual:
+  media: -0.0820%
+  desviacion: -1.8226%
+
+--- total_amount ---
+ORIGINAL: N=14,908,446 | Media=29.8465 | Mediana=23.5800 | Desviaci├│n=22.3082
+FILTRADO: N=14,907,433 | Media=29.8320 | Mediana=23.5700 | Desviaci├│n=22.0347
+Variaci├│n porcentual:
+  media: -0.0485%
+  mediana: -0.0424%
+  desviacion: -1.2259%
+
+=== COINCIDENCIA ENTRE ANOMAL├ìAS ===
+                                                                                
+
+[Stage 48:>                                                         (0 + 2) / 4]
+
+[Stage 48:=============================>                            (2 + 2) / 4]
+
++------------------+------+
+|cantidad_anomalias| count|
++------------------+------+
+|                 1|288735|
+|                 2|    49|
++------------------+------+
+
+                                                                                
+
+[Stage 51:>                                                         (0 + 2) / 4]
+
+[Stage 51:=============================>                            (2 + 2) / 4]
+
++--------+-------------+-----------------+----------------+------------------------+----------------------------+---------------------------+---------------------------------+--------------------------------+------------------------------------+
+|extremos|duracion_cero|duracion_negativa|importe_negativo|extremos_y_duracion_cero|extremos_y_duracion_negativa|extremos_y_importe_negativo|duracion_cero_y_duracion_negativa|duracion_cero_y_importe_negativo|duracion_negativa_y_importe_negativo|
++--------+-------------+-----------------+----------------+------------------------+----------------------------+---------------------------+---------------------------------+--------------------------------+------------------------------------+
+|1013    |184307       |5                |103508          |22                      |0                           |23                         |0                                |3                               |1                                   |
++--------+-------------+-----------------+----------------+------------------------+----------------------------+---------------------------+---------------------------------+--------------------------------+------------------------------------+
+
+
+=== DISTRIBUCI├ôN INDIVIDUAL DE ANOMAL├ìAS ===
+
+--- extremos ---
+                                                                                
+
+[Stage 54:>                                                         (0 + 2) / 4]
+
+[Stage 54:=============================>                            (2 + 2) / 4]
+
++-------+-----+
+|    mes|count|
++-------+-----+
+|2026-01|  272|
+|2026-02|  264|
+|2026-03|  248|
+|2026-04|  229|
++-------+-----+
+
+
+--- duracion_cero ---
+                                                                                
+
+[Stage 57:>                                                         (0 + 2) / 4]
+
+[Stage 57:=============================>                            (2 + 2) / 4]
+
++-------+-----+
+|    mes|count|
++-------+-----+
+|2026-01|45069|
+|2026-02|40596|
+|2026-03|49131|
+|2026-04|49511|
++-------+-----+
+
+
+--- duracion_negativa ---
+                                                                                
+
+[Stage 60:>                                                         (0 + 2) / 4]
+
+[Stage 60:=============================>                            (2 + 2) / 4]
+
++-------+-----+
+|    mes|count|
++-------+-----+
+|2026-01|    1|
+|2026-02|    2|
+|2026-03|    2|
++-------+-----+
+
+
+--- importe_negativo ---
+                                                                                
+
+[Stage 63:>                                                         (0 + 2) / 4]
+
+[Stage 63:=============================>                            (2 + 2) / 4]
+
++-------+-----+
+|    mes|count|
++-------+-----+
+|2026-01|40002|
+|2026-02|27304|
+|2026-03|21317|
+|2026-04|14885|
++-------+-----+
+
+                                                                                
+26/11/11 22:24:40 WARN BlockManager: Block rdd_6_3 could not be removed as it was not found on disk or in memory
